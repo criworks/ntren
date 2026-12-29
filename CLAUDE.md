@@ -1,0 +1,35 @@
+# Fuerza en casa
+
+App móvil personal (Expo) para seguir el plan de ejercicio. Un solo usuario, un solo teléfono.
+Se construye por capas: ninguna se abre hasta que la anterior tiene su comprobación hecha.
+
+## Fase 0: problema y postura (cerrada)
+- Escena: en el piso, cansado, con el teléfono al lado. En 2 segundos hay que saber qué hacer, cómo hacerlo y cuánto falta.
+- **Si el cronómetro o las series marcadas se pierden al bloquear la pantalla, la app no sirve.**
+- Postura: **guía, no reta**. Saltarse un día no rompe rachas ni bloquea nada.
+- Flujo: plan (propone el día) → sesión de hoy (lista y avance) → detalle (donde se entrena).
+- Fuera de alcance: API, base en la nube y cuentas. Costo aceptado: perder el teléfono es perder el historial.
+
+## Fase 1: core (`packages/dominio`)
+- Puro: sin framework, sin red, sin reloj. `ahora` y `zona` entran como argumento.
+- Toda modificación de una sesión pasa por `aplicar()`. Devuelve `{ ok, errores, avisos, valor }`.
+- El descanso se guarda como hora de término, no como contador.
+- La letra alterna según lo entrenado, no según el calendario.
+- Fuerza atrasada reemplaza una caminata, nunca el cerro ni el descanso. Siempre queda un día entre fuerzas.
+- 2 series en las primeras 6 sesiones, luego 3.
+- Una sesión cuenta desde la mitad de sus series (o de su tiempo, en caminata y cerro). Con menos, se repite la letra.
+- Comprobación: `npm test` y recorrer una semana con `npm run cli`.
+
+## Fase 2: hechos (`src/eventos.js`, `src/carga.js`)
+- Se guardan hechos, solo se agregan: `sesion-iniciada`, `serie-hecha`, `serie-deshecha`, `serie-corregida`, `ejercicio-saltado`, `descanso-cortado`, `descanso-extendido`, `sesion-terminada`.
+- Avance, letra que toca, series y sugerencias se derivan. No se guardan.
+- El primer hecho congela receta, zona y día: cambiar el plan no mueve el histórico.
+- La app escribe con `empezar()` y `registrar()`, y guarda el `evento` que devuelven. `iniciar()` y `aplicar()` son internos del core.
+- Peso y repeticiones son opcionales. Marcar una serie sin números nunca se rechaza.
+- Peso = kilos de **una** mancuerna, aunque se usen dos.
+- Listo para subir: todas las series al máximo del rango, con el mismo peso, dos veces seguidas. Es sugerencia, no obligación.
+- Comprobación: el replay. Lo derivado de los hechos guardados es igual a lo que se vio en vivo.
+
+## Entrega
+- Teléfono: Android. App con Expo y build de desarrollo propio (EAS), no Expo Go.
+- Repo: privado, `criworks/fuerza-en-casa` (por crear al cerrar la Fase 2). Builds, credenciales y prueba visual: los hace la persona.

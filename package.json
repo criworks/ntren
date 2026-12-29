@@ -1,0 +1,2 @@
+{ "name": "fuerza-en-casa", "private": true, "workspaces": ["packages/*"], "engines": { "node": ">=20" },
+  "scripts": { "test": "npm test --workspaces", "cli": "node packages/dominio/cli.js" } }
