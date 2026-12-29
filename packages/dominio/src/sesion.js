@@ -2,6 +2,7 @@
 const { EJERCICIOS } = require('./catalogo');
 const { diaLocal } = require('./fechas');
 const { ejerciciosDe } = require('./plan');
+const { MONTAJES } = require('./equipo');
 
 const CALENTAMIENTO = { id: 'calentamiento', series: 1, descansoSeg: 0 };
 const bien = (valor, avisos = []) => ({ ok: true, errores: [], avisos, valor });
@@ -11,7 +12,8 @@ const completo = (i) => hechas(i) >= i.objetivo;
 const pendiente = (i) => !completo(i) && !i.saltado;
 
 /** Anotar es opcional: marcar una serie sin números nunca se rechaza. Lo que sí se escribe tiene que ser posible. */
-function revisarNumeros({ cantidad = null, kg = null }) {
+function revisarNumeros({ cantidad = null, kg = null, montaje = null }) {
+  if (montaje !== null && !Object.hasOwn(MONTAJES, montaje)) return 'montaje-desconocido';
   if (cantidad !== null && !(Number.isInteger(cantidad) && cantidad > 0 && cantidad <= 999)) return 'cantidad-invalida';
   if (kg !== null && !(Number.isFinite(kg) && kg > 0 && kg <= 200)) return 'peso-invalido';
   return null;
@@ -49,7 +51,7 @@ function aplicar(sesion, accion, { ahora }) {
       const malo = revisarNumeros(accion);
       if (malo) return mal(malo);
       const avisos = sesion.descanso && sesion.descanso.hasta > ahora ? ['descanso-incompleto'] : [];
-      const s = con({ ...item, saltado: false, series: [...item.series, { en: ahora, cantidad: accion.cantidad ?? null, kg: accion.kg ?? null }] }, null);
+      const s = con({ ...item, saltado: false, series: [...item.series, { en: ahora, cantidad: accion.cantidad ?? null, kg: accion.kg ?? null, montaje: accion.montaje ?? null }] }, null);
       // Tras la última serie de la sesión no hay nada para lo que descansar.
       if (item.descansoSeg && s.items.some(pendiente)) s.descanso = { id: item.id, desde: ahora, hasta: ahora + item.descansoSeg * 1000 };
       return bien(s, avisos);
@@ -60,7 +62,7 @@ function aplicar(sesion, accion, { ahora }) {
     case 'corregir': {
       const previa = item.series[accion.serie];
       if (!previa) return mal('serie-inexistente');
-      const nueva = { ...previa, cantidad: accion.cantidad ?? null, kg: accion.kg ?? null };
+      const nueva = { ...previa, cantidad: accion.cantidad ?? null, kg: accion.kg ?? null, montaje: accion.montaje ?? null };
       const malo = revisarNumeros(nueva);
       if (malo) return mal(malo);
       return bien(con({ ...item, series: item.series.map((x, k) => (k === accion.serie ? nueva : x)) }, sesion.descanso));

@@ -2,12 +2,12 @@ export type Letra = 'A' | 'B';
 export type Tipo = 'fuerza' | 'caminata' | 'cerro';
 export interface Resultado<T> { ok: boolean; errores: string[]; avisos: string[]; valor: T | null }
 export interface Ejercicio { id: string; nombre: string; sesion: Letra | null; principales: string[]; ayudan: string[]; medida: 'segundos' | 'repeticiones'; min: number; max: number; porLado: boolean; descansoSeg: number; tecnica: string[]; error: string; masFacil: string; masDificil: string; respaldo: { tipo: string; detalle: string; fuente: string | null } }
-export interface Serie { en: number; cantidad: number | null; kg: number | null }
+export interface Serie { en: number; cantidad: number | null; kg: number | null; montaje: Montaje | null }
 export interface Item { id: string; objetivo: number; descansoSeg: number; series: Serie[]; saltado: boolean }
 export interface Sesion { tipo: Tipo; letra: Letra | null; minutos: number | null; dia: string; zona: string; inicio: number; fin: number | null; cuenta: boolean; descanso: { id: string; desde: number; hasta: number } | null; items: Item[] }
 export type Hecha = Pick<Sesion, 'tipo' | 'letra' | 'dia' | 'cuenta'>;
 export type Propuesta = { tipo: 'fuerza'; letra: Letra; series: number; motivo: 'plan' | 'atrasada' } | { tipo: 'caminata' | 'cerro'; minutos: number; motivo: 'plan' | 'recuperacion' } | { tipo: 'descanso'; motivo: 'plan' | 'ya-entrenaste' };
-export type Accion = { tipo: 'serie'; id: string; cantidad?: number | null; kg?: number | null } | { tipo: 'corregir'; id: string; serie: number; cantidad?: number | null; kg?: number | null } | { tipo: 'deshacer' | 'saltar'; id: string } | { tipo: 'cortar-descanso' | 'sumar-descanso' | 'terminar' };
+export type Accion = { tipo: 'serie'; id: string; cantidad?: number | null; kg?: number | null; montaje?: Montaje | null } | { tipo: 'corregir'; id: string; serie: number; cantidad?: number | null; kg?: number | null; montaje?: Montaje | null } | { tipo: 'deshacer' | 'saltar'; id: string } | { tipo: 'cortar-descanso' | 'sumar-descanso' | 'terminar' };
 export const MUSCULOS: Record<string, string>;
 export const EJERCICIOS: Ejercicio[];
 export const SEMANA: string[];
@@ -34,5 +34,12 @@ export function registrar(e: Evento[], a: Accion, c: { ahora: number }): Resulta
 export function derivar(e: Evento[]): Sesion | null;
 export function historial(e: Evento[]): (Sesion & { sesionId: string })[];
 export function llevaPeso(id: string): boolean;
-export function sugerirSerie(s: Sesion[], actual: Sesion | null, id: string, n: number): { cantidad: number; kg: number | null; origen: 'hoy' | 'anterior' | 'inicio' } | null;
+export function sugerirSerie(s: Sesion[], actual: Sesion | null, id: string, n: number): { cantidad: number; kg: number | null; montaje: Montaje | null; origen: 'hoy' | 'anterior' | 'inicio' } | null;
 export function listoParaSubir(s: Sesion[], id: string): boolean;
+export type Montaje = 'mancuerna' | 'par' | 'barra-z';
+export interface Equipo { discos: { kg: number; cantidad: number }[]; barras: Record<string, { cantidad: number; kg: number | null }> }
+export interface Carga { discos: number; total: number | null; porLado: number[] }
+export const EQUIPO_INICIAL: Equipo;
+export const MONTAJES: Record<Montaje, [string, number]>;
+export function cargasPosibles(e: Equipo, m: Montaje): Carga[];
+export function siguienteCarga(e: Equipo, m: Montaje, discos: number): Carga | null;

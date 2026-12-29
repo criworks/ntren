@@ -19,16 +19,16 @@ function sugerirSerie(sesiones, actual, id, n) {
   const hoy = (actual?.items.find((i) => i.id === id)?.series ?? []).filter((s) => s.cantidad != null);
   const antes = veces(sesiones, id)[0]?.series ?? [];
   const base = hoy.at(-1) ?? antes[Math.min(n, antes.length - 1)];
-  return { cantidad: base?.cantidad ?? e.min, kg: llevaPeso(id) ? base?.kg ?? null : null, origen: hoy.length ? 'hoy' : base ? 'anterior' : 'inicio' };
+  return { cantidad: base?.cantidad ?? e.min, kg: llevaPeso(id) ? base?.kg ?? null : null, montaje: llevaPeso(id) ? base?.montaje ?? null : null, origen: hoy.length ? 'hoy' : base ? 'anterior' : 'inicio' };
 }
 
-/** Listo para subir: todas las series al máximo del rango, con el mismo peso, dos veces seguidas. */
+/** Listo para subir: todas las series al máximo del rango, con el mismo peso y montaje, dos veces seguidas. */
 function listoParaSubir(sesiones, id) {
   const e = EJERCICIOS.find((x) => x.id === id);
   const u = e ? veces(sesiones, id).slice(0, 2) : [];
   if (u.length < 2) return false;
-  const kg = u[0].series[0].kg;
-  return u.every((v) => v.series.length >= v.objetivo && v.series.every((s) => s.cantidad >= e.max && s.kg === kg));
+  const { kg, montaje } = u[0].series[0];
+  return u.every((v) => v.series.length >= v.objetivo && v.series.every((s) => s.cantidad >= e.max && s.kg === kg && s.montaje === montaje));
 }
 
 module.exports = { llevaPeso, sugerirSerie, listoParaSubir };
