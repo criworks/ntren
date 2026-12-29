@@ -1,4 +1,4 @@
-# Fuerza en casa
+# ntren
 
 App móvil personal (Expo) para seguir el plan de ejercicio. Un solo usuario, un solo teléfono.
 Se construye por capas: ninguna se abre hasta que la anterior tiene su comprobación hecha.
@@ -32,4 +32,4 @@ Se construye por capas: ninguna se abre hasta que la anterior tiene su comprobac
 
 ## Entrega
 - Teléfono: Android. App con Expo y build de desarrollo propio (EAS), no Expo Go.
-- Repo: privado, `criworks/fuerza-en-casa` (por crear al cerrar la Fase 2). Builds, credenciales y prueba visual: los hace la persona.
+- Repo: privado, `criworks/ntren`. Builds, credenciales y prueba visual: los hace la persona.
