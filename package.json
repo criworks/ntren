@@ -1,2 +1,17 @@
-{ "name": "ntren", "private": true, "workspaces": ["packages/*"], "engines": { "node": ">=20" },
-  "scripts": { "test": "npm test --workspaces", "cli": "node packages/dominio/cli.js", "tokens:generar": "npm run generar -w @ntren/tokens", "tokens:check": "npm run check -w @ntren/tokens" } }
+{
+  "name": "ntren",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "cli": "node packages/dominio/cli.js",
+    "typecheck": "npm run typecheck -w movil",
+    "bundle": "npm run bundle -w movil"
+  }
+}

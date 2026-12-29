@@ -1,0 +1,10 @@
+export type Color = 'background' | 'foreground' | 'card' | 'muted' | 'border' | 'primary' | 'primary-foreground' | 'primary-text' | 'hero' | 'hero-foreground' | 'hero-border' | 'musculo-principal' | 'musculo-ayuda' | 'musculo-reposo';
+export type Tamano = 'sm' | 'base' | 'lg' | 'xl' | 'titulo' | 'cronometro';
+export const PALETA: Record<string, string>;
+export const SEMANTICOS: Record<Color, [string, string]>;
+export const PARES_DE_TEXTO: [Color, Color][];
+export const FUENTES: { sans: string; semibold: string; bold: string };
+export const TEXTO: Record<Tamano, [number, number]>;
+export const ESPACIO: Record<1 | 2 | 3 | 4 | 5 | 6 | 8 | 12, number>;
+export const RADIO: { sm: number; md: number; lg: number; full: number };
+export const TACTIL: { minimo: number; accion: number };

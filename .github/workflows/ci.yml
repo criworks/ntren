@@ -13,4 +13,7 @@ jobs:
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm test
-      - run: npm run tokens:check
+      - run: npm run typecheck
+      # El typecheck no prueba que el paquete se arme: los imports los resuelve Metro.
+      - run: npm run bundle
+        env: { CI: 1, EXPO_NO_TELEMETRY: 1 }

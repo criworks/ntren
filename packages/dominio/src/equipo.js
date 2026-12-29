@@ -30,4 +30,16 @@ function cargasPosibles(equipo, montaje) {
 /** El siguiente peso que de verdad se puede armar, o null si ya se usa todo. */
 const siguienteCarga = (equipo, montaje, discos) => cargasPosibles(equipo, montaje).find((c) => c.discos > discos) ?? null;
 
-module.exports = { EQUIPO_INICIAL, MONTAJES, cargasPosibles, siguienteCarga };
+/** El peso armable vecino, hacia arriba (1) o abajo (-1). En los extremos se queda donde está. */
+function moverCarga(equipo, montaje, discos, sentido) {
+  const c = cargasPosibles(equipo, montaje).map((x) => x.discos);
+  return (sentido > 0 ? c.find((x) => x > discos) : c.filter((x) => x < discos).at(-1)) ?? discos;
+}
+
+/** Peso que se levanta con una barra ya armada. null si esa barra no se ha pesado. */
+function pesoTotal(equipo, montaje, discos) {
+  const kg = equipo.barras[MONTAJES[montaje][0]]?.kg ?? null;
+  return kg === null ? null : Math.round((kg + discos) * 100) / 100;
+}
+
+module.exports = { moverCarga, pesoTotal, EQUIPO_INICIAL, MONTAJES, cargasPosibles, siguienteCarga };

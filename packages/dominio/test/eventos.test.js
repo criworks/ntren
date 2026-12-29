@@ -9,7 +9,7 @@ function sesion(id, dia, pasos, letra = 'A', series = 2) {
   for (const x of pasos) { t += 100000; const r = d.registrar(ev, x, { ahora: t }); a.ok(r.ok, r.errores.join()); ev.push(r.valor.evento); vivos.push(r.valor.sesion); }
   return { ev, vivo: vivos.at(-1) };
 }
-const S = (id, cantidad, kg) => ({ tipo: 'serie', id, cantidad, kg }), fin = { tipo: 'terminar' };
+const S = (id, cantidad, kg) => ({ tipo: 'serie', id, cantidad, kg, ...(kg === undefined ? {} : { montaje: 'mancuerna' }) }), fin = { tipo: 'terminar' };
 const curl = (id, dia, ...n) => sesion(id, dia, [...n.map(([c, k]) => S('curl', c, k)), fin]).ev;
 
 test('replay: lo derivado de los hechos guardados es idéntico a lo que se vio en vivo', () => {
@@ -31,12 +31,12 @@ test('el historial alimenta al plan', () => {
 });
 test('marcar sin números se acepta; números imposibles no', () => {
   const { ev } = sesion('x', 0, [{ tipo: 'serie', id: 'goblet' }]); const e = (o) => d.registrar(ev, { tipo: 'serie', id: 'goblet', ...o }, { ahora: T }).errores[0];
-  a.equal(e({ cantidad: 0 }), 'cantidad-invalida'); a.equal(e({ cantidad: 10, kg: -2 }), 'peso-invalido'); a.equal(e({ cantidad: 10, kg: NaN }), 'peso-invalido'); a.equal(e({ cantidad: 10, kg: 2.5 }), undefined);
+  a.equal(e({ cantidad: 0 }), 'cantidad-invalida'); a.equal(e({ cantidad: 10, kg: -2 }), 'peso-invalido'); a.equal(e({ cantidad: 10, kg: NaN }), 'peso-invalido'); a.equal(e({ cantidad: 10, kg: 0 }), undefined);
 });
 test('sugiere lo de la vez pasada, y lo de hoy manda si ya cambió', () => {
-  const h = d.historial(curl('1', 0, [12, 6], [10, 6])); a.deepEqual(d.sugerirSerie(h, null, 'curl', 1), { cantidad: 10, kg: 6, montaje: null, origen: 'anterior' });
-  const hoy = sesion('2', 2, [S('curl', 11, 8)]).vivo; a.deepEqual(d.sugerirSerie(h, hoy, 'curl', 1), { cantidad: 11, kg: 8, montaje: null, origen: 'hoy' });
-  a.deepEqual(d.sugerirSerie([], null, 'curl', 0), { cantidad: 10, kg: null, montaje: null, origen: 'inicio' });
+  const h = d.historial(curl('1', 0, [12, 6], [10, 6])); a.deepEqual(d.sugerirSerie(h, null, 'curl', 1), { cantidad: 10, kg: 6, montaje: 'mancuerna', origen: 'anterior' });
+  const hoy = sesion('2', 2, [S('curl', 11, 8)]).vivo; a.deepEqual(d.sugerirSerie(h, hoy, 'curl', 1), { cantidad: 11, kg: 8, montaje: 'mancuerna', origen: 'hoy' });
+  a.deepEqual(d.sugerirSerie([], null, 'curl', 0), { cantidad: 10, kg: 3, montaje: 'barra-z', origen: 'inicio' });
 });
 test('6 kg en barra Z no son 6 kg en mancuerna', () => {
   const v = (id, dia, montaje) => sesion(id, dia, [...[1, 2].map(() => ({ ...S('curl', 15, 6), montaje })), fin]).ev;

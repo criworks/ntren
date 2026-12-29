@@ -157,15 +157,15 @@ const EJERCICIOS = [
     "medida": "repeticiones",
     "min": 10,
     "max": 15,
-    "porLado": false,
+    "porLado": true,
     "descansoSeg": 60,
     "tecnica": [
-      "Brazos a los lados, codos apenas doblados.",
+      "Un brazo a la vez, codo apenas doblado.",
       "Sube hasta la altura de los hombros.",
       "Baja en 2 o 3 segundos."
     ],
     "error": "Balancear el cuerpo o encoger los hombros.",
-    "masFacil": "Un brazo a la vez, con menos peso.",
+    "masFacil": "Con la barra de la mancuerna sin discos.",
     "masDificil": "Pausa de 1 segundo arriba.",
     "respaldo": {
       "tipo": "Estudio de activación",

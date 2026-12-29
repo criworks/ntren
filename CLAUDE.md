@@ -35,10 +35,20 @@ Se construye por capas: ninguna se abre hasta que la anterior tiene su comprobac
 ## Fase 6: tokens (`packages/tokens`)
 - Estilo de la guía: burdeo, rojo y rosa, claro y oscuro, tipografía Archivo.
 - Los colores se usan por nombre semántico (`card`, `primary-text`), nunca por hex en una pantalla. Si falta una medida, se agrega el token.
-- `generado/` no se edita a mano: `npm run tokens:generar`. La integración falla si queda desincronizado.
+- La app lee los tokens directo con `useTema()`. No se usa NativeWind: su versión estable es anterior a React Native 0.88.
 - Un par nuevo de texto y fondo se agrega a `PARES_DE_TEXTO`, para que se le exija contraste AA.
 - Fases 3 a 5 (API, datos en la nube, sesión) no aplican en esta versión.
 
+## Fase 7: app (`apps/movil`)
+- Rutas en `src/app`: `index` (plan), `sesion`, `ejercicio/[id]` (donde se entrena), `ajustes`.
+- Todo cambio pasa por `SesionProvider`: primero guarda el hecho en SQLite, después actualiza la pantalla.
+- El aviso programado se deduce siempre del estado con `avisoDe()`. Nadie más programa ni cancela notificaciones.
+- Android fija sonido y vibración al crear un canal: hay uno por combinación de switches. Cambiar el patrón exige un id de canal nuevo.
+- `packages/figuras`: poses y mapa muscular. Devuelve formas, no dibuja.
+- Los archivos `.web.ts` existen solo para revisar pantallas en un navegador.
+- Comprobación: una persona, en su teléfono, con la pantalla bloqueada. Ni los tests ni el build la reemplazan.
+
 ## Entrega
 - Teléfono: Android. App con Expo y build de desarrollo propio (EAS), no Expo Go.
+- Builds: perfil `preview` (instalable, funciona sola) y `development` (carga el código desde el computador).
 - Repo: **público**, `criworks/ntren`. Nada de claves, correos ni historial de entrenamiento en el código. Builds, credenciales y prueba visual: los hace la persona.

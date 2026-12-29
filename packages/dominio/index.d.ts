@@ -43,3 +43,11 @@ export const EQUIPO_INICIAL: Equipo;
 export const MONTAJES: Record<Montaje, [string, number]>;
 export function cargasPosibles(e: Equipo, m: Montaje): Carga[];
 export function siguienteCarga(e: Equipo, m: Montaje, discos: number): Carga | null;
+export function moverCarga(e: Equipo, m: Montaje, discos: number, sentido: 1 | -1): number;
+export function pesoTotal(e: Equipo, m: Montaje, discos: number): number | null;
+export interface Ajustes { sonido: boolean; vibracion: boolean; pantallaEncendida: boolean }
+export interface Aviso { en: number; motivo: 'descanso' | 'aguante' | 'tiempo'; id: string | null; canal: string }
+export const AJUSTES_INICIALES: Ajustes;
+export function leerAjustes(x: unknown): Ajustes;
+export const CANALES: { id: string; sonido: boolean; vibracion: boolean }[];
+export function avisoDe(x: { sesion: Sesion | null; aguante?: { id: string; inicio: number } | null; ahora: number; ajustes: Ajustes }): Aviso | null;

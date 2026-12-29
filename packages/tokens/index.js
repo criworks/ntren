@@ -1,5 +1,5 @@
 'use strict';
-// Única fuente de color, tipografía y medidas. Los archivos de generado/ salen de acá: no se editan a mano.
+// Única fuente de color, tipografía y medidas. La app los lee directo con useTema().
 const PALETA = {
   blanco: '#ffffff', tinta: '#261014', burdeo: '#4b0f17', noche: '#1c0b0e', nocheAlta: '#2e1418', nocheLinea: '#51282d',
   rosa50: '#f8ebe7', rosa100: '#fdeee9', rosa200: '#e5cfca', rosa300: '#f3aa9a', rosaCuerpo: '#e3d3cf', cuerpoNoche: '#4b2a2f',

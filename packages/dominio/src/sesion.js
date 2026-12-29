@@ -15,7 +15,7 @@ const pendiente = (i) => !completo(i) && !i.saltado;
 function revisarNumeros({ cantidad = null, kg = null, montaje = null }) {
   if (montaje !== null && !Object.hasOwn(MONTAJES, montaje)) return 'montaje-desconocido';
   if (cantidad !== null && !(Number.isInteger(cantidad) && cantidad > 0 && cantidad <= 999)) return 'cantidad-invalida';
-  if (kg !== null && !(Number.isFinite(kg) && kg > 0 && kg <= 200)) return 'peso-invalido';
+  if (kg !== null && !(Number.isFinite(kg) && kg >= 0 && kg <= 200)) return 'peso-invalido';
   return null;
 }
 

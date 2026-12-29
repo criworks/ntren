@@ -1,9 +1,13 @@
 'use strict';
 const { EJERCICIOS } = require('./catalogo');
 
-// Ejercicios donde tiene sentido anotar peso. En el resto la serie guarda solo repeticiones o segundos.
-const CON_PESO = ['goblet', 'remo1', 'puente', 'lateral', 'curl', 'triceps', 'rumano', 'pressuelo', 'remo2', 'escalon', 'press', 'talones'];
-const llevaPeso = (id) => CON_PESO.includes(id);
+// Punto de partida la primera vez, en kilos de discos. Pensado para casi no cambiar discos dentro de una sesión.
+// Solo están los ejercicios donde tiene sentido anotar peso.
+const INICIO = {
+  goblet: ['mancuerna', 10], remo1: ['mancuerna', 10], puente: ['mancuerna', 10], lateral: ['mancuerna', 0], curl: ['barra-z', 3], triceps: ['barra-z', 0],
+  rumano: ['par', 5], pressuelo: ['par', 5], remo2: ['par', 5], escalon: ['par', 5], press: ['par', 5], talones: ['par', 5],
+};
+const llevaPeso = (id) => Object.hasOwn(INICIO, id);
 
 /** Veces que se hizo el ejercicio, de la más nueva a la más antigua, solo con series anotadas. */
 function veces(sesiones, id) {
@@ -19,7 +23,10 @@ function sugerirSerie(sesiones, actual, id, n) {
   const hoy = (actual?.items.find((i) => i.id === id)?.series ?? []).filter((s) => s.cantidad != null);
   const antes = veces(sesiones, id)[0]?.series ?? [];
   const base = hoy.at(-1) ?? antes[Math.min(n, antes.length - 1)];
-  return { cantidad: base?.cantidad ?? e.min, kg: llevaPeso(id) ? base?.kg ?? null : null, montaje: llevaPeso(id) ? base?.montaje ?? null : null, origen: hoy.length ? 'hoy' : base ? 'anterior' : 'inicio' };
+  const [montaje, kg] = INICIO[id] ?? [null, null];
+  // El peso y el montaje viajan juntos: mezclar los kilos de una vez con la barra de otra daría una carga inventada.
+  const carga = base?.montaje != null && base.kg != null ? { kg: base.kg, montaje: base.montaje } : { kg, montaje };
+  return { cantidad: base?.cantidad ?? e.min, ...carga, origen: hoy.length ? 'hoy' : base ? 'anterior' : 'inicio' };
 }
 
 /** Listo para subir: todas las series al máximo del rango, con el mismo peso y montaje, dos veces seguidas. */
