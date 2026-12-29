@@ -3,7 +3,7 @@
 // pesoBarra en null significa "no se sabe", y se informa como tal; nunca se asume 0.
 const EQUIPO_INICIAL = {
   discos: [{ kg: 2.5, cantidad: 4 }, { kg: 1.5, cantidad: 4 }],
-  barras: { mancuerna: { cantidad: 2, kg: null }, 'barra-z': { cantidad: 1, kg: null } },
+  barras: { mancuerna: { cantidad: 2, kg: 0.6 }, 'barra-z': { cantidad: 1, kg: 1 } },
 };
 // Cuántas barras iguales se cargan a la vez.
 const MONTAJES = { mancuerna: ['mancuerna', 1], par: ['mancuerna', 2], 'barra-z': ['barra-z', 1] };
@@ -22,7 +22,7 @@ function cargasPosibles(equipo, montaje) {
   for (const porLado of lados) {
     const discos = Math.round(porLado.reduce((a, x) => a + x, 0) * 200) / 100;
     // Con el mismo peso, gana el armado con menos discos.
-    if (!por.has(discos) || por.get(discos).porLado.length > porLado.length) por.set(discos, { discos, total: b.kg === null ? null : discos + b.kg, porLado });
+    if (!por.has(discos) || por.get(discos).porLado.length > porLado.length) por.set(discos, { discos, total: b.kg === null ? null : Math.round((discos + b.kg) * 100) / 100, porLado });
   }
   return [...por.values()].sort((a, c) => a.discos - c.discos);
 }

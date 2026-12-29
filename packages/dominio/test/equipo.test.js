@@ -8,8 +8,11 @@ test('ningún armado usa más discos de los que hay', () => {
   for (const m of ['mancuerna', 'par', 'barra-z']) for (const c of d.cargasPosibles(E, m)) for (const x of E.discos) a.ok(c.porLado.filter((p) => p === x.kg).length * 2 * d.MONTAJES[m][1] <= x.cantidad);
 });
 test('la barra sin pesar no se cuenta como 0', () => {
-  a.equal(d.cargasPosibles(E, 'par')[1].total, null);
+  a.equal(d.cargasPosibles({ ...E, barras: { mancuerna: { cantidad: 2, kg: null } } }, 'par')[1].total, null);
   a.equal(d.cargasPosibles({ ...E, barras: { mancuerna: { cantidad: 2, kg: 2 } } }, 'par')[1].total, 5);
+});
+test('el total suma la barra sin decimales basura', () => {
+  a.deepEqual(d.cargasPosibles(E, 'par').map((c) => c.total), [0.6, 3.6, 5.6, 8.6]); a.equal(d.cargasPosibles(E, 'barra-z').at(-1).total, 17);
 });
 test('siguiente carga, y tope', () => { a.equal(d.siguienteCarga(E, 'par', 5).discos, 8); a.equal(d.siguienteCarga(E, 'par', 8), null); });
 test('comprar discos abre cargas nuevas sin tocar código', () => a.deepEqual(k('par', { ...E, discos: [...E.discos, { kg: 5, cantidad: 4 }] }), [0, 3, 5, 8, 10, 13, 15, 18]));

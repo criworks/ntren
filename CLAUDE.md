@@ -26,12 +26,19 @@ Se construye por capas: ninguna se abre hasta que la anterior tiene su comprobac
 - El primer hecho congela receta, zona y día: cambiar el plan no mueve el histórico.
 - La app escribe con `empezar()` y `registrar()`, y guarda el `evento` que devuelven. `iniciar()` y `aplicar()` son internos del core.
 - Peso y repeticiones son opcionales. Marcar una serie sin números nunca se rechaza.
-- Peso = kilos **en discos** de **una** barra, aunque se usen dos. El peso de la barra se suma al mostrar, cuando se conozca.
+- Peso = kilos **en discos** de **una** barra, aunque se usen dos. El peso de la barra se suma al mostrar: mancuerna 0,6 kg, barra Z 1 kg.
 - Cada serie guarda también el montaje: `mancuerna`, `par` o `barra-z`. Pesos de montajes distintos no se comparan.
 - El equipo es un dato (`src/equipo.js`): 4 discos de 2,5 kg, 4 de 1,5 kg, 2 barras de mancuerna y 1 barra Z. Solo se sugieren cargas que se puedan armar.
 - Listo para subir: todas las series al máximo del rango, con el mismo peso, dos veces seguidas. Es sugerencia, no obligación.
 - Comprobación: el replay. Lo derivado de los hechos guardados es igual a lo que se vio en vivo.
 
+## Fase 6: tokens (`packages/tokens`)
+- Estilo de la guía: burdeo, rojo y rosa, claro y oscuro, tipografía Archivo.
+- Los colores se usan por nombre semántico (`card`, `primary-text`), nunca por hex en una pantalla. Si falta una medida, se agrega el token.
+- `generado/` no se edita a mano: `npm run tokens:generar`. La integración falla si queda desincronizado.
+- Un par nuevo de texto y fondo se agrega a `PARES_DE_TEXTO`, para que se le exija contraste AA.
+- Fases 3 a 5 (API, datos en la nube, sesión) no aplican en esta versión.
+
 ## Entrega
 - Teléfono: Android. App con Expo y build de desarrollo propio (EAS), no Expo Go.
-- Repo: privado, `criworks/ntren`. Builds, credenciales y prueba visual: los hace la persona.
+- Repo: **público**, `criworks/ntren`. Nada de claves, correos ni historial de entrenamiento en el código. Builds, credenciales y prueba visual: los hace la persona.
