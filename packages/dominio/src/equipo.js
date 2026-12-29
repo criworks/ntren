@@ -3,7 +3,7 @@
 // pesoBarra en null significa "no se sabe", y se informa como tal; nunca se asume 0.
 const EQUIPO_INICIAL = {
   discos: [{ kg: 2.5, cantidad: 4 }, { kg: 1.5, cantidad: 4 }],
-  barras: { mancuerna: { cantidad: 2, kg: 0.6 }, 'barra-z': { cantidad: 1, kg: 1 } },
+  barras: { mancuerna: { cantidad: 2, kg: 2 }, 'barra-z': { cantidad: 1, kg: 6 } },
 };
 // Cuántas barras iguales se cargan a la vez.
 const MONTAJES = { mancuerna: ['mancuerna', 1], par: ['mancuerna', 2], 'barra-z': ['barra-z', 1] };

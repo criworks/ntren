@@ -26,7 +26,7 @@ Se construye por capas: ninguna se abre hasta que la anterior tiene su comprobac
 - El primer hecho congela receta, zona y día: cambiar el plan no mueve el histórico.
 - La app escribe con `empezar()` y `registrar()`, y guarda el `evento` que devuelven. `iniciar()` y `aplicar()` son internos del core.
 - Peso y repeticiones son opcionales. Marcar una serie sin números nunca se rechaza.
-- Peso = kilos **en discos** de **una** barra, aunque se usen dos. El peso de la barra se suma al mostrar: mancuerna 0,6 kg, barra Z 1 kg.
+- Peso = kilos **en discos** de **una** barra, aunque se usen dos. El peso de la barra se suma al mostrar: mancuerna 2 kg, barra Z 6 kg (aproximados).
 - Cada serie guarda también el montaje: `mancuerna`, `par` o `barra-z`. Pesos de montajes distintos no se comparan.
 - El equipo es un dato (`src/equipo.js`): 4 discos de 2,5 kg, 4 de 1,5 kg, 2 barras de mancuerna y 1 barra Z. Solo se sugieren cargas que se puedan armar.
 - Listo para subir: todas las series al máximo del rango, con el mismo peso, dos veces seguidas. Es sugerencia, no obligación.

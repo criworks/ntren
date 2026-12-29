@@ -12,7 +12,7 @@ test('la barra sin pesar no se cuenta como 0', () => {
   a.equal(d.cargasPosibles({ ...E, barras: { mancuerna: { cantidad: 2, kg: 2 } } }, 'par')[1].total, 5);
 });
 test('el total suma la barra sin decimales basura', () => {
-  a.deepEqual(d.cargasPosibles(E, 'par').map((c) => c.total), [0.6, 3.6, 5.6, 8.6]); a.equal(d.cargasPosibles(E, 'barra-z').at(-1).total, 17);
+  a.deepEqual(d.cargasPosibles(E, 'par').map((c) => c.total), [2, 5, 7, 10]); a.equal(d.cargasPosibles(E, 'barra-z').at(-1).total, 22);
 });
 test('siguiente carga, y tope', () => { a.equal(d.siguienteCarga(E, 'par', 5).discos, 8); a.equal(d.siguienteCarga(E, 'par', 8), null); });
 test('comprar discos abre cargas nuevas sin tocar código', () => a.deepEqual(k('par', { ...E, discos: [...E.discos, { kg: 5, cantidad: 4 }] }), [0, 3, 5, 8, 10, 13, 15, 18]));
