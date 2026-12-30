@@ -45,6 +45,7 @@ Se construye por capas: ninguna se abre hasta que la anterior tiene su comprobac
 - El aviso programado se deduce siempre del estado con `avisoDe()`. Nadie más programa ni cancela notificaciones.
 - Android fija sonido y vibración al crear un canal: hay uno por combinación de switches. Cambiar el patrón exige un id de canal nuevo.
 - `packages/figuras`: poses y mapa muscular. Devuelve formas, no dibuja.
+- `react-native-reanimated` y `react-native-worklets` no se usan, pero se enlazan por `expo-router`: van fijadas a la versión del SDK. Lo vigila `npm run nativas`. Ver `APRENDIZAJES.md`.
 - Los archivos `.web.ts` existen solo para revisar pantallas en un navegador.
 - Comprobación: una persona, en su teléfono, con la pantalla bloqueada. Ni los tests ni el build la reemplazan.
 

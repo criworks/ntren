@@ -12,6 +12,11 @@
     "test": "npm test --workspaces --if-present",
     "cli": "node packages/dominio/cli.js",
     "typecheck": "npm run typecheck -w movil",
-    "bundle": "npm run bundle -w movil"
+    "bundle": "npm run bundle -w movil",
+    "nativas": "npm run nativas -w movil"
+  },
+  "overrides": {
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.3"
   }
 }
